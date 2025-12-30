@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Secret Chat</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(function(OneSignal) {
+    OneSignal.init({
+      // NEW APP ID
+      appId: "46c93357-73af-4435-8653-79794176334d",
+      safari_web_id: "web.onesignal.auto.5460a967-902f-480f-be25-7a4d963d753c",
+      
+      // We use the standard name now. Make sure your file is named OneSignalSDKWorker.js
+      
+      notifyButton: {
+        enable: false, 
+      },
+      allowLocalhostAsSecureOrigin: true,
+    });
+  });
+</script>
+</head>
+
+<body>
+
+<div id="calculatorScreen" class="screen active">
+  <div id="calcDisplay">0</div>
+  <div class="keys">
+    <button class="op clear" onclick="clearAll()">C</button>
+    <button class="op" onclick="backspace()">⌫</button>
+    <button class="op" onclick="press('%')">%</button>
+    <button class="op" onclick="press('/')">÷</button>
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button class="op" onclick="press('*')">×</button>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button class="op" onclick="press('-')">−</button>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button class="op" onclick="press('+')">+</button>
+
+    <button class="zero" onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<div id="joinScreen" class="screen">
+  <div class="joinBox">
+    <input id="roomInput" placeholder="Room Code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input id="userInput" placeholder="Username" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    
+    <button id="joinBtn">Enter Secret Room</button>
+    
+    <button id="installBtn" style="display:none; background:#202c33; margin-top:10px; border:1px solid #005c4b;">📲 Install App</button>
+  </div>
+</div>
+
+<div id="chatScreen" class="screen">
+  <div class="chatHeader">
+    <div class="header-info">
+        <span id="roomTitle"></span>
+        <span id="typingIndicator"></span>
+    </div>
+    <button id="hideBtn">Hide</button>
+  </div>
+
+  <div id="messages"></div>
+  
+  <div id="stickyDateBadge" class="sticky-date">Today</div>
+
+  <div id="reactionOverlay" onclick="closeReactionMenu()"></div>
+  
+  <div id="reactionMenu" class="reaction-menu">
+      </div>
+
+  <div id="emojiPickerOverlay" class="hidden">
+      <div id="emojiPickerContent"></div>
+  </div>
+
+  <div id="imageViewer" class="hidden">
+      <img id="fullScreenImg" src="">
+      <button class="close-viewer" onclick="closeImageViewer()">✕</button>
+  </div>
+
+  <div id="replyPreview" class="replyPreview hidden">
+    <div class="reply-bar-color"></div>
+    <div class="reply-content">
+        <span id="replyUser"></span>
+        <span id="replyText"></span>
+    </div>
+    <button onclick="cancelReply()">✕</button>
+  </div>
+
+  <input type="file" id="imgInput" hidden accept="image/*" multiple>
+
+  <div class="chatInput">
+    <div class="input-wrapper">
+        <input id="msgInput" placeholder="Message" autocomplete="off">
+        <button class="attach-btn" onclick="document.getElementById('imgInput').click()">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm5.58-10.9L15.42 2H8.58L6.42 4.1H3v15h18v-15h-3.42zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+        </button>
+    </div>
+    <button class="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
